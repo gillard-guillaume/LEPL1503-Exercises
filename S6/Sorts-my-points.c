@@ -48,5 +48,7 @@ int compar(const void* s1, const void* s2)
 int sort(char* filename)
 {
     int file = open(filename, O_RDWR);
+    if (file == -1) return -1;
+    
 
 }
