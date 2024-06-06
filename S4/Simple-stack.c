@@ -1,3 +1,5 @@
+#include <string.h>
+
 struct node {
     struct node *next;
     char *name;
@@ -16,11 +18,15 @@ struct node {
 * post : @result contains the string @name from the element at the top of the stack
 */
 
-int pop(struct node **head, char *result){
-    if (head == null) return 1;
-    result = head->name;
-    head.next = head.next.next;
-    return 0;
+int pop(struct node **head, char *result)
+{
+    if (head == NULL || *head == NULL) return 1;
+    strncpy(result, (*head)->name, strlen((*head)->name));
+    struct node *old = *head; // Copying where the element we remove is so that we can free it later
+    *head = (*head)->next;
+    free(old->name);
+    free(old);
+    return 0; 
 }
 
 /**
@@ -32,6 +38,11 @@ int pop(struct node **head, char *result){
 * @return 0 if no error, 1 otherwise
 */
 
-int push(struct node **head, const char *value){
-    struc newHead = ()
+int push(struct node **head, const char *value)
+{
+    if (head == NULL) return 1; 
+    struct node *old = *head;
+    strncpy((*head)->name, value, strlen(value));
+    (*head)->next = old;
+    return 0;
 }
