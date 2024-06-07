@@ -6,10 +6,13 @@
  */
 void *sleepy_malloc(size_t s)
 {
-    if (s == 0) return NULL;
     int *ptr = (int *) malloc(s);
-    if (*ptr != NULL) return ptr;
-    sleep(5);
-    int *ptr = (int *) malloc(s);
+    int count = 0;
+    while (ptr == NULL && count < 9)
+    {
+        sleep(5);
+        ptr = (int *) malloc(s);
+        count++;
+    }
     return ptr;
 }
