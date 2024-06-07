@@ -41,8 +41,15 @@ int pop(struct node **head, char *result)
 int push(struct node **head, const char *value)
 {
     if (head == NULL) return 1; 
-    struct node *old = *head;
-    strncpy((*head)->name, value, strlen(value));
-    (*head)->next = old;
+    struct node *new = (struct node *) malloc(sizeof(struct node));
+    if(new == NULL) return 1;
+    new->name = malloc(sizeof(char)*(strlen(value) + 1)); // +1 for the null terminator "\0"
+    if (new->name == NULL){   
+        free(new);
+        return 1;
+    }
+    strcpy(new->name, value);
+    new->next = *head;
+    *head = new;
     return 0;
 }
